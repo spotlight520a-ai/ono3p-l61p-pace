@@ -144,6 +144,57 @@
       flex: none;
     }
 
+    .model-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .model-filter {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--r-control);
+      background: var(--surface-2);
+    }
+
+    .model-filter-label {
+      color: var(--ink-3);
+      font-size: 12px;
+    }
+
+    .model-filter-option {
+      min-width: 92px;
+      min-height: 32px;
+      border: 0;
+      border-radius: 6px;
+      padding: 0 14px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .model-filter-option:hover {
+      background: rgb(30 28 24 / .05);
+    }
+
+    .model-filter-option[aria-pressed="true"] {
+      background: rgb(40 40 48 / .07);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--control);
+    }
+
+    .model-filter-note {
+      margin: 0;
+      color: var(--ink-3);
+      font-size: 12px;
+    }
+
     .button-primary,
     .button-secondary,
     .button-text {
@@ -359,6 +410,10 @@
       border-bottom: 1px solid var(--line);
     }
 
+    .products[data-visible-count="1"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .product {
       min-width: 0;
       padding: 22px 0 20px;
@@ -553,6 +608,21 @@
       padding: 0 4px;
       text-align: right;
       font-variant-numeric: tabular-nums;
+    }
+
+    .metric-budget {
+      grid-column: span 2;
+    }
+
+    body[data-model-filter="ono3p"] .product[data-product="l61p"],
+    body[data-model-filter="ono3p"] .timeline-table [data-product="l61p"],
+    body[data-model-filter="l61p"] .product[data-product="ono3p"],
+    body[data-model-filter="l61p"] .timeline-table [data-product="ono3p"] {
+      display: none !important;
+    }
+
+    body[data-model-filter] .timeline-table {
+      min-width: 760px;
     }
 
     .metric-input-wrap input:hover {
@@ -1240,6 +1310,303 @@
       line-height: 1.5;
     }
 
+    .ad-framework-toolbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .ad-framework-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      flex: none;
+    }
+
+    .ad-framework-summary {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      margin-bottom: 16px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ad-framework-summary > div {
+      min-width: 0;
+      padding: 0 16px;
+      border-left: 1px solid var(--line);
+    }
+
+    .ad-framework-summary > div:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .ad-framework-summary > div:last-child {
+      padding-right: 0;
+    }
+
+    .ad-framework-summary dt {
+      color: var(--ink-3);
+      font-size: 12px;
+    }
+
+    .ad-framework-summary dd {
+      margin: 2px 0 0;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ad-framework-summary small {
+      display: block;
+      margin-top: 2px;
+      color: var(--ink-3);
+      font-size: 11px;
+    }
+
+    .ad-framework-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      color: var(--ink-3);
+      font-size: 12px;
+    }
+
+    .ad-framework-note::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .ad-framework-table {
+      min-width: 1620px;
+      font-size: 12px;
+    }
+
+    .ad-framework-table td,
+    .ad-framework-table th {
+      height: 66px;
+      vertical-align: top;
+    }
+
+    .ad-framework-table thead th {
+      height: 46px;
+      vertical-align: middle;
+      background: #ffffff;
+    }
+
+    .ad-framework-table tbody tr:hover th,
+    .ad-framework-table tbody tr:hover td {
+      background: rgb(30 28 24 / .025);
+    }
+
+    .ad-framework-table tbody tr.ad-group-start th,
+    .ad-framework-table tbody tr.ad-group-start td {
+      border-top: 1px solid var(--control);
+    }
+
+    .ad-framework-table tbody tr:first-child th,
+    .ad-framework-table tbody tr:first-child td {
+      border-top: 0;
+    }
+
+    .ad-group-cell {
+      min-width: 86px;
+      background: #f5f5f3 !important;
+      color: var(--ink-2) !important;
+      font-size: 12px !important;
+      text-align: center !important;
+      vertical-align: middle !important;
+      white-space: normal !important;
+    }
+
+    .ad-group-cell strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .ad-group-cell .button-text {
+      min-height: 28px;
+      padding-inline: 5px;
+      font-size: 12px;
+    }
+
+    .ad-cell-field {
+      width: 100%;
+      min-height: 30px;
+      border-color: transparent;
+      border-bottom-color: var(--control);
+      border-radius: 4px;
+      padding: 0 5px;
+      background: transparent;
+    }
+
+    .ad-cell-field:hover {
+      background: rgb(30 28 24 / .035);
+    }
+
+    .ad-cell-field:focus {
+      border-color: var(--ink);
+      background: #ffffff;
+    }
+
+    .ad-campaign-field {
+      min-width: 230px;
+      white-space: normal;
+    }
+
+    .ad-words-field {
+      min-width: 170px;
+      min-height: 56px;
+      padding: 6px;
+      resize: vertical;
+    }
+
+    .ad-notes-field {
+      min-width: 190px;
+      min-height: 56px;
+      padding: 6px;
+      resize: vertical;
+    }
+
+    .ad-status-select,
+    .ad-strategy-select,
+    .ad-store-field {
+      min-width: 84px;
+    }
+
+    .ad-number-field {
+      width: 82px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ad-premium-field {
+      width: 64px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ad-position-stack {
+      display: grid;
+      grid-template-columns: 62px minmax(70px, 1fr);
+      gap: 4px;
+      align-items: end;
+      min-width: 150px;
+    }
+
+    .ad-position-stack label {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ad-position-stack label > span {
+      color: var(--ink-3);
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .ad-bid-output {
+      display: block;
+      min-height: 30px;
+      padding: 4px 5px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      text-align: right;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ad-order-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(64px, 1fr));
+      gap: 4px;
+      min-width: 144px;
+    }
+
+    .ad-order-stack label {
+      display: grid;
+      gap: 2px;
+    }
+
+    .ad-order-stack label > span,
+    .ad-derived-label {
+      color: var(--ink-3);
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .ad-derived-value {
+      display: block;
+      padding-top: 4px;
+      color: var(--ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ad-progress {
+      display: grid;
+      gap: 3px;
+      min-width: 92px;
+    }
+
+    .ad-progress strong {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .ad-progress span {
+      color: var(--ink-3);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    .ad-row-actions {
+      display: flex;
+      gap: 2px;
+      align-items: center;
+      min-width: 72px;
+    }
+
+    .ad-row-actions .button-text {
+      min-height: 28px;
+      padding-inline: 5px;
+      font-size: 12px;
+    }
+
+    .ad-updated {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink-3);
+      font-size: 11px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ad-empty {
+      padding: 36px 20px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-3);
+      text-align: center;
+      font-size: 13px;
+    }
+
     .pace-decision {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(360px, .95fr);
@@ -1677,6 +2044,21 @@
         flex: 1;
       }
 
+      .model-filter-bar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 12px;
+      }
+
+      .model-filter {
+        width: 100%;
+      }
+
+      .model-filter-option {
+        flex: 1;
+      }
+
       .controls {
         grid-template-columns: 1fr 1fr;
       }
@@ -1730,6 +2112,10 @@
       }
 
       .metric-total-orders {
+        grid-column: 1 / -1;
+      }
+
+      .metric-budget {
         grid-column: 1 / -1;
       }
 
@@ -2009,6 +2395,145 @@
         text-align: left;
       }
 
+      .ad-framework-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .ad-framework-actions {
+        justify-content: flex-start;
+      }
+
+      .ad-framework-actions button {
+        flex: 1;
+      }
+
+      .ad-framework-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 14px;
+      }
+
+      .ad-framework-summary > div {
+        padding-inline: 12px;
+      }
+
+      .ad-framework-summary > div:nth-child(odd) {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .ad-framework-summary > div:nth-child(even) {
+        padding-right: 0;
+      }
+
+      .ad-framework-summary > div:last-child {
+        grid-column: 1 / -1;
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      .ad-framework-table,
+      .ad-framework-table tbody,
+      .ad-framework-table tr,
+      .ad-framework-table th,
+      .ad-framework-table td {
+        display: block;
+      }
+
+      .ad-framework-table {
+        min-width: 0;
+      }
+
+      .ad-framework-table thead {
+        display: none;
+      }
+
+      .ad-framework-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .ad-framework-table tbody tr:last-child {
+        border-bottom: 0;
+      }
+
+      .ad-framework-table th,
+      .ad-framework-table td {
+        width: auto;
+        height: auto;
+        padding: 0;
+        border-bottom: 0;
+      }
+
+      .ad-framework-table td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        color: var(--ink-3);
+        font-size: 11px;
+      }
+
+      .ad-framework-table .ad-campaign-cell,
+      .ad-framework-table .ad-words-cell,
+      .ad-framework-table .ad-notes-cell,
+      .ad-framework-table .ad-actions-cell,
+      .ad-framework-table .ad-group-cell {
+        grid-column: 1 / -1;
+      }
+
+      .ad-framework-table .ad-campaign-field,
+      .ad-framework-table .ad-words-field,
+      .ad-framework-table .ad-notes-field,
+      .ad-framework-table .ad-number-field,
+      .ad-framework-table .ad-premium-field,
+      .ad-framework-table .ad-status-select,
+      .ad-framework-table .ad-strategy-select,
+      .ad-framework-table .ad-store-field {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .ad-framework-table .ad-cell-field {
+        min-height: 40px;
+      }
+
+      .ad-framework-table .ad-words-field,
+      .ad-framework-table .ad-notes-field {
+        min-height: 72px;
+      }
+
+      .ad-framework-table .ad-group-cell {
+        background: transparent !important;
+        text-align: left !important;
+      }
+
+      .ad-framework-table .ad-group-cell strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .ad-framework-table .ad-position-stack {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        min-width: 0;
+      }
+
+      .ad-framework-table .ad-order-stack {
+        min-width: 0;
+      }
+
+      .ad-framework-table .ad-row-actions {
+        justify-content: flex-start;
+      }
+
+      .ad-framework-table .ad-group-cell .button-text,
+      .ad-framework-table .ad-row-actions .button-text {
+        min-height: 40px;
+        padding-inline: 10px;
+      }
+
       .click-actual-input {
         width: 100%;
         max-width: 140px;
@@ -2061,7 +2586,7 @@
     }
   </style>
 </head>
-<body>
+<body data-model-filter="ono3p">
   <main class="page">
     <header class="topbar">
       <div class="title-block">
@@ -2074,9 +2599,19 @@
       </div>
     </header>
 
+    <div class="model-filter-bar">
+      <div class="model-filter" role="group" aria-label="型号筛选">
+        <span class="model-filter-label">型号</span>
+        <button class="model-filter-option" type="button" data-model-filter="ono3p" aria-pressed="true">ONO3P</button>
+        <button class="model-filter-option" type="button" data-model-filter="l61p" aria-pressed="false">L61P</button>
+      </div>
+      <p class="model-filter-note" id="modelFilterNote">当前只看 ONO3P；两个型号的录入和目标分别保存。</p>
+    </div>
+
     <nav class="tabs" role="tablist" aria-label="页面内容">
       <button class="tab" id="tab-today" role="tab" type="button" aria-selected="true" aria-controls="panel-today" tabindex="0">今日盯盘</button>
       <button class="tab" id="tab-click-check" role="tab" type="button" aria-selected="false" aria-controls="panel-click-check" tabindex="-1">点击与投放</button>
+      <button class="tab" id="tab-ad-framework" role="tab" type="button" aria-selected="false" aria-controls="panel-ad-framework" tabindex="-1">广告框架</button>
       <button class="tab" id="tab-history" role="tab" type="button" aria-selected="false" aria-controls="panel-history" tabindex="-1">历史参照</button>
       <button class="tab" id="tab-versions" role="tab" type="button" aria-selected="false" aria-controls="panel-versions" tabindex="-1">版本记录</button>
     </nav>
@@ -2103,8 +2638,8 @@
         <span class="save-state" id="saveState" aria-live="polite">已保存在本机</span>
       </div>
 
-      <section class="products" aria-label="两个产品的速度汇总">
-        <article class="product" aria-labelledby="onoProductName">
+      <section class="products" id="productSummaries" aria-label="当前型号的速度汇总" data-visible-count="1">
+        <article class="product" data-product="ono3p" aria-labelledby="onoProductName">
           <div class="product-head">
             <div>
               <div class="product-name" id="onoProductName">
@@ -2162,11 +2697,27 @@
               <span class="metric-detail" id="onoOrdersProjectionDetail">含广告单与自然单预估</span>
             </div>
             <div class="metric">
-              <span class="metric-label">预估 CPC</span>
-              <strong class="metric-value" id="onoCpc">—</strong>
-              <span class="metric-detail" id="onoCpcDetail">按预计收盘值</span>
+              <label class="metric-label" for="onoOrderTarget">单量目标</label>
+              <div class="metric-input-wrap">
+                <input id="onoOrderTarget" data-order-target-product="ono3p" type="number" min="0" step="1" inputmode="numeric" aria-describedby="onoOrderTargetDetail">
+                <span>单</span>
+              </div>
+              <span class="metric-detail" id="onoOrderTargetDetail">填写今天要追的总单</span>
             </div>
             <div class="metric">
+              <label class="metric-label" for="onoEstimatedCpc">预估 CPC</label>
+              <div class="metric-input-wrap">
+                <span>€</span>
+                <input id="onoEstimatedCpc" data-estimated-cpc-product="ono3p" type="number" min="0.01" step="0.01" inputmode="decimal" aria-describedby="onoEstimatedCpcDetail">
+              </div>
+              <span class="metric-detail" id="onoEstimatedCpcDetail">可修改，用于点击与投放判断</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">实际 CPC</span>
+              <strong class="metric-value" id="onoActualCpc">—</strong>
+              <span class="metric-detail" id="onoActualCpcDetail">当前累计花费 ÷ 点击</span>
+            </div>
+            <div class="metric metric-budget">
               <label class="metric-label" for="onoBudget">每日广告额度</label>
               <div class="metric-input-wrap">
                 <span>€</span>
@@ -2182,7 +2733,7 @@
           </div>
         </article>
 
-        <article class="product" aria-labelledby="l61ProductName">
+        <article class="product" data-product="l61p" aria-labelledby="l61ProductName">
           <div class="product-head">
             <div>
               <div class="product-name" id="l61ProductName">
@@ -2240,11 +2791,27 @@
               <span class="metric-detail" id="l61OrdersProjectionDetail">含广告单与自然单预估</span>
             </div>
             <div class="metric">
-              <span class="metric-label">预估 CPC</span>
-              <strong class="metric-value" id="l61Cpc">—</strong>
-              <span class="metric-detail" id="l61CpcDetail">按预计收盘值</span>
+              <label class="metric-label" for="l61OrderTarget">单量目标</label>
+              <div class="metric-input-wrap">
+                <input id="l61OrderTarget" data-order-target-product="l61p" type="number" min="0" step="1" inputmode="numeric" aria-describedby="l61OrderTargetDetail">
+                <span>单</span>
+              </div>
+              <span class="metric-detail" id="l61OrderTargetDetail">填写今天要追的总单</span>
             </div>
             <div class="metric">
+              <label class="metric-label" for="l61EstimatedCpc">预估 CPC</label>
+              <div class="metric-input-wrap">
+                <span>€</span>
+                <input id="l61EstimatedCpc" data-estimated-cpc-product="l61p" type="number" min="0.01" step="0.01" inputmode="decimal" aria-describedby="l61EstimatedCpcDetail">
+              </div>
+              <span class="metric-detail" id="l61EstimatedCpcDetail">可修改，用于点击与投放判断</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">实际 CPC</span>
+              <strong class="metric-value" id="l61ActualCpc">—</strong>
+              <span class="metric-detail" id="l61ActualCpcDetail">当前累计花费 ÷ 点击</span>
+            </div>
+            <div class="metric metric-budget">
               <label class="metric-label" for="l61Budget">每日广告额度</label>
               <div class="metric-input-wrap">
                 <span>€</span>
@@ -2273,18 +2840,18 @@
               <tr>
                 <th scope="col">中国时间</th>
                 <th scope="col">DE 时间</th>
-                <th scope="col" class="num">ONO3P 点击累计</th>
-                <th scope="col" class="num">ONO3P 点击速度</th>
-                <th scope="col" class="num">ONO3P 花费累计</th>
-                <th scope="col" class="num">ONO3P 花费速度</th>
-                <th scope="col" class="num">ONO3P 出单拆分</th>
-                <th scope="col" class="num">ONO3P 出单速度 / 广告占比</th>
-                <th scope="col" class="num">L61P 点击累计</th>
-                <th scope="col" class="num">L61P 点击速度</th>
-                <th scope="col" class="num">L61P 花费累计</th>
-                <th scope="col" class="num">L61P 花费速度</th>
-                <th scope="col" class="num">L61P 出单拆分</th>
-                <th scope="col" class="num">L61P 出单速度 / 广告占比</th>
+                <th scope="col" class="num" data-product="ono3p">ONO3P 点击累计</th>
+                <th scope="col" class="num" data-product="ono3p">ONO3P 点击速度</th>
+                <th scope="col" class="num" data-product="ono3p">ONO3P 花费累计</th>
+                <th scope="col" class="num" data-product="ono3p">ONO3P 花费速度</th>
+                <th scope="col" class="num" data-product="ono3p">ONO3P 出单拆分</th>
+                <th scope="col" class="num" data-product="ono3p">ONO3P 出单速度 / 广告占比</th>
+                <th scope="col" class="num" data-product="l61p">L61P 点击累计</th>
+                <th scope="col" class="num" data-product="l61p">L61P 点击速度</th>
+                <th scope="col" class="num" data-product="l61p">L61P 花费累计</th>
+                <th scope="col" class="num" data-product="l61p">L61P 花费速度</th>
+                <th scope="col" class="num" data-product="l61p">L61P 出单拆分</th>
+                <th scope="col" class="num" data-product="l61p">L61P 出单速度 / 广告占比</th>
                 <th scope="col">状态</th>
               </tr>
             </thead>
@@ -2299,7 +2866,7 @@
       <section class="section" aria-labelledby="spendDecisionTitle">
         <div class="section-heading">
           <div>
-            <h2 id="spendDecisionTitle">ONO3P 今日投放判断</h2>
+            <h2 id="spendDecisionTitle"><span id="spendDecisionProduct">ONO3P</span> 今日投放判断</h2>
             <p class="section-note">先用“累计总单 × CPA”算可花金额，再与你填写的每日最高广告额度比较；两个数取较小值。</p>
           </div>
           <span class="locked-rule">单量 CPA 与最高额度取较小值</span>
@@ -2427,7 +2994,7 @@
       <section class="section" aria-labelledby="clickCheckTitle">
         <div class="section-heading">
           <div>
-            <h2 id="clickCheckTitle">点击与花费节奏</h2>
+            <h2 id="clickCheckTitle"><span id="clickCheckProduct">ONO3P</span> 点击与花费节奏</h2>
             <p class="section-note" id="clickReferenceNote">当前盈利按累计总单 × CPA 判断；点击效率按实际花费 ÷ 点击与目标 CPC 判断，历史小时出单只作转化参考。</p>
           </div>
         </div>
@@ -2435,12 +3002,12 @@
         <div class="click-controls">
           <div class="click-control-fields">
             <div class="click-ratio-field">
-              <label for="targetCpcInput">目标 CPC 上限</label>
+              <label for="targetCpcInput">预估 CPC（判断上限）</label>
               <div class="input-with-unit">
                 <input id="targetCpcInput" type="number" min="0.01" step="0.01" inputmode="decimal" value="2.50" aria-describedby="targetCpcHint">
                 <span>€</span>
               </div>
-              <small class="source-note" id="targetCpcHint">实际 CPC 低于这个数，同样的花费买到的点击才算够。</small>
+              <small class="source-note" id="targetCpcHint">与上方预估值同步，可修改；实际 CPC 低于这个数，同样的花费买到的点击才算够。</small>
             </div>
             <div class="click-derived-field">
               <span class="source-note">按 CPA ÷ 目标 CPC 自动算</span>
@@ -2501,7 +3068,7 @@
 
         <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="clickCheckTitle">
           <table class="click-check-table">
-            <caption>直接读取今日盯盘累计值，对照中国和德国时间显示本段新增点击、花费与单数；所有新增均由系统计算</caption>
+            <caption id="clickCheckCaption">直接读取今日盯盘累计值，对照中国和德国时间显示本段新增点击、花费与单数；所有新增均由系统计算</caption>
             <thead>
               <tr>
                 <th scope="col">中国时间</th>
@@ -2531,7 +3098,7 @@
           <p class="click-cap-summary" id="clickCapCurrent" aria-live="polite">录入累计总单、累计点击后，这里会显示当前单量对应的点击上限。</p>
           <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="clickMilestoneTitle">
             <table class="click-milestone-table">
-              <caption>ONO3P 从开始盯盘到收盘的累计总单、目标 CPC 下参考点击上限、实际或预计累计点击和差额</caption>
+              <caption id="clickMilestoneCaption">ONO3P 从开始盯盘到收盘的累计总单、预估 CPC 下参考点击上限、实际或预计累计点击和差额</caption>
               <thead>
                 <tr>
                   <th scope="col">中国时间</th>
@@ -2549,6 +3116,92 @@
           </div>
           <p class="source-note">实际行取已录入的累计值；总单和广告单预计按历史小时出单分布还原全天，点击和花费仍按最近速度外推。每天广告最高额度仍单独与单量利润花费取较小值。</p>
         </div>
+      </section>
+    </section>
+
+    <section class="tab-panel" id="panel-ad-framework" role="tabpanel" aria-labelledby="tab-ad-framework" hidden>
+      <section class="section" aria-labelledby="adFrameworkTitle">
+        <div class="ad-framework-toolbar">
+          <div>
+            <h2 id="adFrameworkTitle"><span id="adFrameworkProduct">ONO3P</span> 广告框架</h2>
+            <p class="section-note" id="adFrameworkDescription">记录每个广告活动的竞价、位置加价、出单和备注；修改会实时保存在当前浏览器。</p>
+          </div>
+          <div class="ad-framework-actions">
+            <button id="addAdCampaignButton" class="button-secondary" type="button">新增活动</button>
+            <button id="exportAdFrameworkButton" class="button-secondary" type="button">导出框架</button>
+          </div>
+        </div>
+
+        <p class="ad-framework-note">这里只记录和计算，不会直接修改亚马逊后台；广告后台实际改价仍按公司正式操作通道执行。</p>
+
+        <dl class="ad-framework-summary" aria-live="polite">
+          <div>
+            <dt>活动数</dt>
+            <dd id="adCampaignCount">0</dd>
+            <small id="adCampaignCountDetail">还没有录入活动</small>
+          </div>
+          <div>
+            <dt>投放中</dt>
+            <dd id="adOpenCount">0</dd>
+            <small id="adOpenCountDetail">状态为 Open 的活动</small>
+          </div>
+          <div>
+            <dt>今日总单</dt>
+            <dd id="adTotalOrders">—</dd>
+            <small id="adAdOrdersDetail">广告单与自然单待填</small>
+          </div>
+          <div>
+            <dt>单量目标</dt>
+            <dd id="adOrderTarget">—</dd>
+            <small id="adOrderProgressDetail">填写目标后显示完成情况</small>
+          </div>
+          <div>
+            <dt>已写备注</dt>
+            <dd id="adNotesCount">0</dd>
+            <small>便于交接和复盘</small>
+          </div>
+        </dl>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="adFrameworkTitle">
+          <table class="ad-framework-table">
+            <caption id="adFrameworkCaption">ONO3P 广告活动框架、位置加价、竞价、出单和备注</caption>
+            <thead>
+              <tr>
+                <th scope="col" rowspan="2">分组</th>
+                <th scope="col" rowspan="2">广告活动</th>
+                <th scope="col" rowspan="2">状态</th>
+                <th scope="col" rowspan="2">店铺</th>
+                <th scope="col" rowspan="2">投放词</th>
+                <th scope="col" rowspan="2">竞价策略</th>
+                <th scope="col" class="num" rowspan="2">基础 CPC</th>
+                <th scope="colgroup" colspan="2">首页顶部</th>
+                <th scope="colgroup" colspan="2">其余搜索位</th>
+                <th scope="colgroup" colspan="2">商品页面</th>
+                <th scope="col" rowspan="2">今日出单</th>
+                <th scope="col" class="num" rowspan="2">单量目标</th>
+                <th scope="col" rowspan="2">完成情况</th>
+                <th scope="col" rowspan="2">备注</th>
+                <th scope="col" rowspan="2">操作</th>
+              </tr>
+              <tr>
+                <th scope="col" class="num">加价</th>
+                <th scope="col" class="num">竞价</th>
+                <th scope="col" class="num">加价</th>
+                <th scope="col" class="num">竞价</th>
+                <th scope="col" class="num">加价</th>
+                <th scope="col" class="num">竞价</th>
+              </tr>
+            </thead>
+            <tbody id="adFrameworkBody"></tbody>
+          </table>
+        </div>
+        <datalist id="adGroupOptions">
+          <option value="自动组"></option>
+          <option value="精准组"></option>
+          <option value="词词组"></option>
+        </datalist>
+        <p id="adFrameworkEmpty" class="ad-empty">还没有广告活动。点“新增活动”开始记录；只在当前浏览器保存，不预置任何业务数据。</p>
+        <p class="source-note" id="adFrameworkSourceNote">位置竞价 = 基础 CPC ×（1 + 位置加价%）。基础 CPC 和实际 CPC 是两件事，实际 CPC 只看当天累计花费 ÷ 累计点击。</p>
       </section>
     </section>
 
@@ -2733,6 +3386,8 @@
       const DEFAULT_CLICKS_PER_ORDER = 33.3;
       const DEFAULT_TARGET_CPC = 2.5;
       const DEFAULT_CPA = 39;
+      const AD_GROUPS = Object.freeze(["自动组", "精准组", "词词组"]);
+      const AD_PLACEMENTS = Object.freeze(["top", "rest", "product"]);
       const LOCK_1430_START = false;
 
       const DEFAULT_START_VALUES = {};
@@ -2768,6 +3423,14 @@
         latestEuroSpend: document.getElementById("latestEuroSpend"),
         actualSpendEurInput: document.getElementById("actualSpendEurInput"),
         actualSpendEurHint: document.getElementById("actualSpendEurHint"),
+        modelFilterNote: document.getElementById("modelFilterNote"),
+        productSummaries: document.getElementById("productSummaries"),
+        modelFilterButtons: Array.from(document.querySelectorAll("button[data-model-filter]")),
+        spendDecisionProduct: document.getElementById("spendDecisionProduct"),
+        clickCheckProduct: document.getElementById("clickCheckProduct"),
+        budgetTierTitle: document.getElementById("budgetTierTitle"),
+        clickCheckCaption: document.getElementById("clickCheckCaption"),
+        clickMilestoneCaption: document.getElementById("clickMilestoneCaption"),
         spendDecision: document.getElementById("spendDecision"),
         spendDecisionDetail: document.getElementById("spendDecisionDetail"),
         cpaAllowedSpend: document.getElementById("cpaAllowedSpend"),
@@ -2787,6 +3450,21 @@
         clickCheckSourceNote: document.getElementById("clickCheckSourceNote"),
         clickCapCurrent: document.getElementById("clickCapCurrent"),
         clickMilestoneBody: document.getElementById("clickMilestoneBody"),
+        adFrameworkProduct: document.getElementById("adFrameworkProduct"),
+        adFrameworkDescription: document.getElementById("adFrameworkDescription"),
+        adFrameworkCaption: document.getElementById("adFrameworkCaption"),
+        adFrameworkBody: document.getElementById("adFrameworkBody"),
+        adFrameworkEmpty: document.getElementById("adFrameworkEmpty"),
+        adFrameworkSourceNote: document.getElementById("adFrameworkSourceNote"),
+        adCampaignCount: document.getElementById("adCampaignCount"),
+        adCampaignCountDetail: document.getElementById("adCampaignCountDetail"),
+        adOpenCount: document.getElementById("adOpenCount"),
+        adOpenCountDetail: document.getElementById("adOpenCountDetail"),
+        adTotalOrders: document.getElementById("adTotalOrders"),
+        adAdOrdersDetail: document.getElementById("adAdOrdersDetail"),
+        adOrderTarget: document.getElementById("adOrderTarget"),
+        adOrderProgressDetail: document.getElementById("adOrderProgressDetail"),
+        adNotesCount: document.getElementById("adNotesCount"),
         livePaceCard: document.getElementById("livePaceCard"),
         livePaceClock: document.getElementById("livePaceClock"),
         livePaceStatus: document.getElementById("livePaceStatus"),
@@ -2844,8 +3522,12 @@
           orderSpeedDetail: document.getElementById(`${prefix}OrderSpeedDetail`),
           projectedOrders: document.getElementById(`${prefix}ProjectedOrders`),
           ordersProjectionDetail: document.getElementById(`${prefix}OrdersProjectionDetail`),
-          cpc: document.getElementById(`${prefix}Cpc`),
-          cpcDetail: document.getElementById(`${prefix}CpcDetail`),
+          orderTarget: document.getElementById(`${prefix}OrderTarget`),
+          orderTargetDetail: document.getElementById(`${prefix}OrderTargetDetail`),
+          estimatedCpc: document.getElementById(`${prefix}EstimatedCpc`),
+          estimatedCpcDetail: document.getElementById(`${prefix}EstimatedCpcDetail`),
+          actualCpc: document.getElementById(`${prefix}ActualCpc`),
+          actualCpcDetail: document.getElementById(`${prefix}ActualCpcDetail`),
           budget: document.getElementById(`${prefix}Budget`),
           budgetDetail: document.getElementById(`${prefix}BudgetDetail`),
           budgetActual: document.getElementById(`${prefix}BudgetActual`),
@@ -2903,6 +3585,7 @@
       let saveTimer = null;
       let store = loadStore();
       let activeDate = store.activeDate || DEFAULT_DATE;
+      let activeProductKey = PRODUCTS[store.activeProduct] ? store.activeProduct : "ono3p";
 
       function clone(value) {
         return JSON.parse(JSON.stringify(value));
@@ -3108,11 +3791,13 @@
         return {
           ono3p: {
             clicks: historicalAverage("ono3p", "clicks") * share,
-            spend: historicalAverage("ono3p", "spend") * share
+            spend: historicalAverage("ono3p", "spend") * share,
+            ordersTarget: 0
           },
           l61p: {
             clicks: historicalAverage("l61p", "clicks") * share,
-            spend: historicalAverage("l61p", "spend") * share
+            spend: historicalAverage("l61p", "spend") * share,
+            ordersTarget: 0
           }
         };
       }
@@ -3134,6 +3819,13 @@
           selectedOrderTier: null,
           manualTierBudgetEur: null,
           actualSpendEur: null
+        };
+      }
+
+      function defaultClickChecks() {
+        return {
+          ono3p: defaultClickCheck(),
+          l61p: defaultClickCheck()
         };
       }
 
@@ -3187,13 +3879,109 @@
         return clickCheck;
       }
 
+      function getClickCheck(day, productKey = activeProductKey) {
+        if (!day.clickChecks || typeof day.clickChecks !== "object") {
+          const legacy = day.clickCheck ? normalizeClickCheck(day.clickCheck) : null;
+          day.clickChecks = {
+            ono3p: normalizeClickCheck(legacy),
+            l61p: defaultClickCheck()
+          };
+          delete day.clickCheck;
+        }
+        if (!PRODUCTS[productKey]) productKey = "ono3p";
+        if (!day.clickChecks[productKey]) day.clickChecks[productKey] = defaultClickCheck();
+        return day.clickChecks[productKey];
+      }
+
+      function createAdFrameworkRow(group = "自动组") {
+        return {
+          id: typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(16).slice(2, 10)}`,
+          group,
+          campaign: "",
+          status: "",
+          store: "",
+          targetWords: "",
+          strategy: "固定",
+          baseCpc: null,
+          premiums: {
+            top: null,
+            rest: null,
+            product: null
+          },
+          ordersTotal: null,
+          ordersAd: null,
+          orderTarget: null,
+          notes: "",
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function defaultAdFramework() {
+        return { rows: [] };
+      }
+
+      function defaultAdFrameworks() {
+        return {
+          ono3p: defaultAdFramework(),
+          l61p: defaultAdFramework()
+        };
+      }
+
+      function normalizeAdNumber(value) {
+        const number = value === "" || value === null || value === undefined ? null : Number(value);
+        return number !== null && Number.isFinite(number) && number >= 0 ? number : null;
+      }
+
+      function normalizeAdFramework(raw) {
+        const framework = defaultAdFramework();
+        if (!raw || typeof raw !== "object" || !Array.isArray(raw.rows)) return framework;
+        framework.rows = raw.rows
+          .filter((row) => row && typeof row === "object")
+          .map((row) => {
+            const clean = createAdFrameworkRow(
+              String(row.group || "自动组").trim() || "自动组"
+            );
+            for (const key of ["campaign", "status", "store", "targetWords", "strategy", "notes"]) {
+              if (typeof row[key] === "string") clean[key] = row[key];
+            }
+            if (typeof row.id === "string" && row.id) clean.id = row.id;
+            if (typeof row.updatedAt === "string" && !Number.isNaN(Date.parse(row.updatedAt))) {
+              clean.updatedAt = row.updatedAt;
+            }
+            clean.baseCpc = normalizeAdNumber(row.baseCpc);
+            for (const placement of AD_PLACEMENTS) {
+              clean.premiums[placement] = normalizeAdNumber(row.premiums && row.premiums[placement]);
+            }
+            clean.ordersTotal = normalizeAdNumber(row.ordersTotal);
+            clean.ordersAd = normalizeAdNumber(row.ordersAd);
+            clean.orderTarget = normalizeAdNumber(row.orderTarget);
+            return clean;
+          });
+        return framework;
+      }
+
+      function getAdFramework(day, productKey = activeProductKey) {
+        if (!day.adFrameworks || typeof day.adFrameworks !== "object") {
+          day.adFrameworks = defaultAdFrameworks();
+        }
+        if (!PRODUCTS[productKey]) productKey = "ono3p";
+        if (!day.adFrameworks[productKey]) day.adFrameworks[productKey] = defaultAdFramework();
+        if (!Array.isArray(day.adFrameworks[productKey].rows)) {
+          day.adFrameworks[productKey] = defaultAdFramework();
+        }
+        return day.adFrameworks[productKey];
+      }
+
       function createDay(date, start = DEFAULT_START) {
         return {
           date,
           start,
           goals: defaultGoals(start),
           budgets: defaultBudgets(),
-          clickCheck: defaultClickCheck(),
+          clickChecks: defaultClickChecks(),
+          adFrameworks: defaultAdFrameworks(),
           baselineSeeded: false,
           entries: {}
         };
@@ -3221,6 +4009,7 @@
         return {
           schema: 1,
           activeDate: DEFAULT_DATE,
+          activeProduct: "ono3p",
           days: { [DEFAULT_DATE]: day },
           versions: []
         };
@@ -3230,7 +4019,7 @@
         const day = createDay(date, raw && /^\d{2}:\d{2}$/.test(raw.start || "") ? raw.start : DEFAULT_START);
         if (!raw || typeof raw !== "object") return day;
         for (const productKey of Object.keys(PRODUCTS)) {
-          for (const metric of ["clicks", "spend"]) {
+          for (const metric of ["clicks", "spend", "ordersTarget"]) {
             const value = Number(raw.goals && raw.goals[productKey] && raw.goals[productKey][metric]);
             if (Number.isFinite(value) && value >= 0) {
               day.goals[productKey][metric] = value;
@@ -3243,7 +4032,22 @@
             day.budgets[productKey] = value;
           }
         }
-        day.clickCheck = normalizeClickCheck(raw.clickCheck);
+        const legacyClickCheck = normalizeClickCheck(raw.clickCheck);
+        day.clickChecks = {
+          ono3p: normalizeClickCheck(raw.clickChecks && raw.clickChecks.ono3p
+            ? raw.clickChecks.ono3p
+            : legacyClickCheck),
+          l61p: normalizeClickCheck(raw.clickChecks && raw.clickChecks.l61p
+            ? raw.clickChecks.l61p
+            : null)
+        };
+        const rawAdFrameworks = raw.adFrameworks && typeof raw.adFrameworks === "object"
+          ? raw.adFrameworks
+          : {};
+        day.adFrameworks = {
+          ono3p: normalizeAdFramework(rawAdFrameworks.ono3p),
+          l61p: normalizeAdFramework(rawAdFrameworks.l61p)
+        };
         if (raw.entries && typeof raw.entries === "object") {
           for (const [time, entry] of Object.entries(raw.entries)) {
             if (!/^\d{2}:\d{2}$/.test(time) || !entry || typeof entry !== "object") continue;
@@ -3293,6 +4097,7 @@
           return {
             schema: 1,
             activeDate: days[raw.activeDate] ? raw.activeDate : Object.keys(days)[0],
+            activeProduct: PRODUCTS[raw.activeProduct] ? raw.activeProduct : "ono3p",
             days,
             versions: Array.isArray(raw.versions) ? raw.versions : []
           };
@@ -3566,8 +4371,8 @@
 
       function rowStatusFor(day, time, rows, index) {
         if (index === 0) {
-          const startValues = Object.keys(PRODUCTS).flatMap((productKey) => {
-            return DIRECT_METRICS.map((metric) => entryValue(day, productKey, day.start, metric));
+          const startValues = DIRECT_METRICS.map((metric) => {
+            return entryValue(day, activeProductKey, day.start, metric);
           });
           const recordedCount = startValues.filter((value) => value !== null && Number.isFinite(value)).length;
           if (recordedCount === startValues.length) {
@@ -3578,11 +4383,11 @@
             className: "is-current"
           };
         }
-        const anyEntered = Object.keys(PRODUCTS).some((productKey) => {
-          return DIRECT_METRICS.some((metric) => entryValue(day, productKey, time, metric) !== null);
+        const anyEntered = DIRECT_METRICS.some((metric) => {
+          return entryValue(day, activeProductKey, time, metric) !== null;
         });
-        const allEntered = Object.keys(PRODUCTS).every((productKey) => {
-          return DIRECT_METRICS.every((metric) => entryValue(day, productKey, time, metric) !== null);
+        const allEntered = DIRECT_METRICS.every((metric) => {
+          return entryValue(day, activeProductKey, time, metric) !== null;
         });
         if (Object.values(rows).some((row) => row.invalid)) {
           return { text: "需核对", className: "is-invalid" };
@@ -3608,7 +4413,7 @@
           : "";
         const isLockedStart = LOCK_1430_START && isStart && row.time === "14:30";
         return `
-          <td class="num" data-label="${productLabel} ${metricName}">
+          <td class="num" data-product="${productKey}" data-label="${productLabel} ${metricName}">
             <div class="cell-stack">
               <label class="visually-hidden" for="entry-${productKey}-${row.time.replace(":", "")}-${metric}">
                 ${productLabel} 中国时间 ${chinaTimeLabel(row.minutes)} / DE 时间 ${germanyTimeLabel(currentDay().date, row.minutes)} ${metricName}
@@ -3649,7 +4454,7 @@
         const timeId = totalRow.time.replace(":", "");
         const isLockedStart = LOCK_1430_START && isStart && totalRow.time === "14:30";
         return `
-          <td class="num" data-label="${productLabel} 出单拆分（总单 / 广告单 / 自然单）">
+          <td class="num" data-product="${productKey}" data-label="${productLabel} 出单拆分（总单 / 广告单 / 自然单）">
             <div class="order-entry-grid">
               <label class="order-entry">
                 <span>总单</span>
@@ -3701,7 +4506,7 @@
         const adRate = ratePresentation(adRow, "adOrders");
         const naturalRate = ratePresentation(naturalRow, "naturalOrders");
         return `
-          <td class="num" data-label="${productLabel} 出单速度 / 广告占比">
+          <td class="num" data-product="${productKey}" data-label="${productLabel} 出单速度 / 广告占比">
             <div class="order-rate-stack">
               <span class="${totalRate.className}" data-rate-product="${productKey}" data-rate-metric="totalOrders">总 ${totalRate.text}</span>
               <span class="${adRate.className}" data-rate-product="${productKey}" data-rate-metric="adOrders">广告 ${adRate.text}</span>
@@ -3734,7 +4539,7 @@
         const presentation = ratePresentation(row, metric);
         const metricLabel = metric === "spend" ? "花费" : "点击";
         const label = `${PRODUCTS[productKey]?.label || ""}${metricLabel}速度`;
-        return `<td class="num" data-label="${label}"><span class="${presentation.className}" data-rate-product="${productKey}" data-rate-metric="${metric}">${presentation.text}</span></td>`;
+        return `<td class="num" data-product="${productKey}" data-label="${label}"><span class="${presentation.className}" data-rate-product="${productKey}" data-rate-metric="${metric}">${presentation.text}</span></td>`;
       }
 
       function updateTimelineComputed() {
@@ -3894,6 +4699,7 @@
           : null;
         const clickGoal = Number(day.goals[productKey].clicks) || 0;
         const spendGoal = Number(day.goals[productKey].spend) || 0;
+        const orderTarget = Number(day.goals[productKey].ordersTarget) || 0;
         const baselineClicks = entryValue(day, productKey, day.start, "clicks") ?? 0;
         const baselineSpend = entryValue(day, productKey, day.start, "spend") ?? 0;
         const projectedClicks = clickSpeed !== null
@@ -3924,6 +4730,9 @@
           ? orderSharePercent(latestTotalOrders.value, latestAdOrders.value)
           : null;
         const estimatedCpc = projectedClicks > 0 ? projectedSpend / projectedClicks : null;
+        const actualCpc = latestClicks.hasValue && latestClicks.value > 0 && latestSpend.hasValue
+          ? latestSpend.value / latestClicks.value
+          : null;
         const budget = Number(day.budgets[productKey]) || 0;
         return {
           latestClicks,
@@ -3946,9 +4755,11 @@
           projectedNaturalOrders,
           clickGoal,
           spendGoal,
+          orderTarget,
           baselineClicks,
           baselineSpend,
           estimatedCpc,
+          actualCpc,
           budget
         };
       }
@@ -4010,10 +4821,35 @@
           ui.ordersProjectionDetail.textContent =
             `预计广告 ${clickFormat.format(Math.max(0, summary.projectedAdOrders))}` +
             ` · 自然 ${clickFormat.format(summary.projectedNaturalOrders)}`;
-          ui.cpc.textContent = summary.estimatedCpc === null ? "—" : moneyFormat.format(summary.estimatedCpc);
-          ui.cpcDetail.textContent = summary.estimatedCpc === null
-            ? "预计点击为 0，暂不能计算"
-            : "预计花费 ÷ 预计点击";
+          if (document.activeElement !== ui.orderTarget) {
+            ui.orderTarget.value = summary.orderTarget > 0 ? summary.orderTarget.toFixed(0) : "";
+          }
+          if (summary.orderTarget > 0) {
+            const orderDelta = summary.projectedTotalOrders - summary.orderTarget;
+            ui.orderTargetDetail.textContent = Math.abs(orderDelta) < 0.05
+              ? "预计正好达成目标"
+              : orderDelta > 0
+                ? `预计多 ${clickFormat.format(orderDelta)} 单`
+                : `预计差 ${clickFormat.format(Math.abs(orderDelta))} 单`;
+            ui.orderTargetDetail.classList.toggle("is-good", orderDelta >= -0.05);
+            ui.orderTargetDetail.classList.toggle("is-bad", orderDelta < -0.05);
+          } else {
+            ui.orderTargetDetail.textContent = "填写今天要追的总单";
+            ui.orderTargetDetail.classList.remove("is-good", "is-bad");
+          }
+          const clickCheck = getClickCheck(day, productKey);
+          if (document.activeElement !== ui.estimatedCpc) {
+            ui.estimatedCpc.value = Number(clickCheck.targetCpc).toFixed(2);
+          }
+          ui.estimatedCpcDetail.textContent = summary.estimatedCpc === null
+            ? "可修改；按当前速度暂时无法预估"
+            : `可修改；按当前速度为 ${moneyFormat.format(summary.estimatedCpc)}`;
+          ui.actualCpc.textContent = summary.actualCpc === null
+            ? "—"
+            : moneyFormat.format(summary.actualCpc);
+          ui.actualCpcDetail.textContent = summary.actualCpc === null
+            ? "录入点击和花费后实时计算"
+            : "当前累计花费 ÷ 累计点击";
           if (document.activeElement !== ui.budget) {
             ui.budget.value = summary.budget.toFixed(2);
           }
@@ -4136,8 +4972,8 @@
         return ONO3P_BUDGET_TIERS.find((tier) => tier.orders === clickCheck.selectedOrderTier) || null;
       }
 
-      function renderBudgetTiers() {
-        const clickCheck = currentDay().clickCheck;
+      function renderBudgetTiers(productKey = activeProductKey) {
+        const clickCheck = getClickCheck(currentDay(), productKey);
         const hasFixedTiers = ONO3P_BUDGET_TIERS.length > 0;
         els.tierSelectField.hidden = !hasFixedTiers;
         els.manualTierBudgetField.hidden = hasFixedTiers;
@@ -4277,19 +5113,20 @@
         };
       }
 
-      function clickRowStatus(day, minutes, movement, previousMovement, result) {
+      function clickRowStatus(day, minutes, movement, previousMovement, result, productKey = activeProductKey) {
         const time = timeFromMinutes(minutes);
-        const clicks = entryValue(day, "ono3p", time, "clicks");
-        const spend = entryValue(day, "ono3p", time, "spend");
-        const orders = entryValue(day, "ono3p", time, "totalOrders");
+        const clicks = entryValue(day, productKey, time, "clicks");
+        const spend = entryValue(day, productKey, time, "spend");
+        const orders = entryValue(day, productKey, time, "totalOrders");
         if (clicks === null && spend === null && orders === null) {
           return { text: "待录入", className: "" };
         }
         if (movement && movement.invalid) {
           return { text: "累计值倒退", className: "is-bad" };
         }
-        const targetCpc = Number(day.clickCheck.targetCpc) || DEFAULT_TARGET_CPC;
-        const cpa = Number(day.clickCheck.cpa) || DEFAULT_CPA;
+        const clickCheck = getClickCheck(day, productKey);
+        const targetCpc = Number(clickCheck.targetCpc) || DEFAULT_TARGET_CPC;
+        const cpa = Number(clickCheck.cpa) || DEFAULT_CPA;
         const efficiency = clickEfficiencyVerdict(movement, previousMovement, targetCpc);
         if (efficiency && efficiency.severe) {
           return { text: "点击偏慢，CPC 高", className: "is-bad" };
@@ -4309,8 +5146,18 @@
 
       function renderClickCheck(syncInputs = true) {
         const day = currentDay();
-        const clickCheck = day.clickCheck;
-        renderBudgetTiers();
+        const productKey = activeProductKey;
+        const product = PRODUCTS[productKey];
+        const clickCheck = getClickCheck(day, productKey);
+        renderBudgetTiers(productKey);
+
+        els.spendDecisionProduct.textContent = product.label;
+        els.clickCheckProduct.textContent = product.label;
+        els.budgetTierTitle.textContent = `${product.label} 每日总单档位与固定最高广告额度`;
+        els.clickCheckCaption.textContent =
+          `${product.label} 直接读取今日盯盘累计值，对照中国和德国时间显示本段新增点击、花费与单数`;
+        els.clickMilestoneCaption.textContent =
+          `${product.label} 从开始盯盘到收盘的累计总单、预估 CPC 下参考点击上限、实际或预计累计点击和差额`;
 
         if (syncInputs) {
           els.cpaInput.value = Number(clickCheck.cpa).toFixed(2);
@@ -4324,12 +5171,12 @@
         els.clicksPerOrderDerived.textContent = `${clickFormat.format(cpa / targetCpc)} 次/单`;
 
         els.clickReferenceNote.textContent =
-          "当前盈利按累计总单 × CPA 判断；点击效率按实际花费 ÷ 点击与目标 CPC 判断。下方直接读取累计录入，自动算出每小时新增。";
+          `当前按 ${product.label} 累计总单 × CPA 判断盈利花费上限；点击效率按实际花费 ÷ 点击与预估 CPC 判断。下方直接读取累计录入，自动算出每小时新增。`;
         els.clickCheckSourceNote.textContent =
           "累计总单、点击和花费都直接取「今日盯盘」；本段新增由相邻两次累计值自动相减，不需要重复填写。";
 
-        const result = calculateSpendDecision(day);
-        const { movements } = jointPaceMovements(day);
+        const result = calculateSpendDecision(day, productKey);
+        const { movements } = jointPaceMovements(day, productKey);
         const movementByEnd = new Map(movements.map((movement, index) => [
           movement.toMinutes,
           { movement, previousMovement: movements[index - 1] || null }
@@ -4338,12 +5185,12 @@
         const rows = [];
         for (const minutes of slots) {
           const time = timeFromMinutes(minutes);
-          const clicks = entryValue(day, "ono3p", time, "clicks");
-          const spend = entryValue(day, "ono3p", time, "spend");
-          const orders = entryValue(day, "ono3p", time, "totalOrders");
+          const clicks = entryValue(day, productKey, time, "clicks");
+          const spend = entryValue(day, productKey, time, "spend");
+          const orders = entryValue(day, productKey, time, "totalOrders");
           const pace = movementByEnd.get(minutes) || { movement: null, previousMovement: null };
           const movement = pace.movement;
-          const status = clickRowStatus(day, minutes, movement, pace.previousMovement, result);
+          const status = clickRowStatus(day, minutes, movement, pace.previousMovement, result, productKey);
           const actualCpc = clicks !== null && spend !== null && clicks > 0 ? spend / clicks : null;
           const addedText = (value, formatter) => value === null ? "—" : formatter.format(value);
           const tr = document.createElement("tr");
@@ -4363,8 +5210,8 @@
         }
         els.clickCheckBody.replaceChildren(...rows);
 
-        const latestClicks = latestRecorded(day, "ono3p", "clicks");
-        const latestPace = latestJointPace(day);
+        const latestClicks = latestRecorded(day, productKey, "clicks");
+        const latestPace = latestJointPace(day, productKey);
         const latestMovement = latestPace.movement;
         els.clickLatestTime.textContent = latestClicks.hasValue
           ? chinaTimeLabel(latestClicks.minutes)
@@ -4382,13 +5229,13 @@
         renderSpendDecision(result);
       }
 
-      function clickMilestoneModel(day, spendResult = calculateSpendDecision(day)) {
-        const clickCheck = day.clickCheck;
+      function clickMilestoneModel(day, productKey = activeProductKey, spendResult = calculateSpendDecision(day, productKey)) {
+        const clickCheck = getClickCheck(day, productKey);
         const cpa = Number(clickCheck.cpa) || DEFAULT_CPA;
         const targetCpc = Number(clickCheck.targetCpc) || DEFAULT_TARGET_CPC;
-        const orderSeries = metricSeries(day, "ono3p", "totalOrders");
-        const clickSeries = metricSeries(day, "ono3p", "clicks");
-        const spendSeries = metricSeries(day, "ono3p", "spend");
+        const orderSeries = metricSeries(day, productKey, "totalOrders");
+        const clickSeries = metricSeries(day, productKey, "clicks");
+        const spendSeries = metricSeries(day, productKey, "spend");
 
         const rows = orderSeries.map((orderRow, index) => {
           const clickRow = clickSeries[index];
@@ -4439,14 +5286,15 @@
           rows,
           cpa,
           targetCpc,
+          productKey,
           spendResult
         };
       }
 
-      function renderClickMilestones(day, spendResult) {
-        const model = clickMilestoneModel(day, spendResult);
-        const latestOrders = latestRecorded(day, "ono3p", "totalOrders");
-        const latestClicks = latestRecorded(day, "ono3p", "clicks");
+      function renderClickMilestones(day, spendResult, productKey = activeProductKey) {
+        const model = clickMilestoneModel(day, productKey, spendResult);
+        const latestOrders = latestRecorded(day, productKey, "totalOrders");
+        const latestClicks = latestRecorded(day, productKey, "clicks");
 
         if (!latestOrders.hasValue || !latestClicks.hasValue) {
           els.clickCapCurrent.textContent =
@@ -4487,11 +5335,406 @@
         }));
       }
 
-      function calculateSpendDecision(day) {
-        const clickCheck = day.clickCheck;
-        const latestOrders = latestRecorded(day, "ono3p", "totalOrders");
-        const latestClicks = latestRecorded(day, "ono3p", "clicks");
-        const latestSpend = latestRecorded(day, "ono3p", "spend");
+      function adPlacementBid(row, placement) {
+        const base = normalizeAdNumber(row.baseCpc);
+        const premium = normalizeAdNumber(row.premiums && row.premiums[placement]);
+        if (base === null || premium === null) return null;
+        return base * (1 + premium / 100);
+      }
+
+      function adOrderProgress(row) {
+        const orders = normalizeAdNumber(row.ordersTotal);
+        const target = normalizeAdNumber(row.orderTarget);
+        if (orders === null || target === null || target <= 0) {
+          return { percent: null, text: "—", detail: "填总单和目标后计算" };
+        }
+        const percent = orders / target * 100;
+        const difference = target - orders;
+        return {
+          percent,
+          text: `${percentFormat.format(percent)}%`,
+          detail: difference > 0
+            ? `还差 ${clickFormat.format(difference)} 单`
+            : difference < 0
+              ? `超 ${clickFormat.format(Math.abs(difference))} 单`
+              : "正好达成"
+        };
+      }
+
+      function sumKnown(values) {
+        const known = values.filter((value) => value !== null && Number.isFinite(value));
+        return known.length ? known.reduce((total, value) => total + value, 0) : null;
+      }
+
+      function renderAdFrameworkSummary(framework) {
+        const rows = framework.rows;
+        const openCount = rows.filter((row) => String(row.status || "").trim().toLowerCase() === "open").length;
+        const notesCount = rows.filter((row) => String(row.notes || "").trim()).length;
+        const totalOrders = sumKnown(rows.map((row) => normalizeAdNumber(row.ordersTotal)));
+        const adOrders = sumKnown(rows.map((row) => normalizeAdNumber(row.ordersAd)));
+        const targets = sumKnown(rows.map((row) => normalizeAdNumber(row.orderTarget)));
+        const naturalOrders = rows.every((row) => {
+          return normalizeAdNumber(row.ordersTotal) !== null && normalizeAdNumber(row.ordersAd) !== null;
+        }) && rows.length
+          ? sumKnown(rows.map((row) => Math.max(0, row.ordersTotal - row.ordersAd)))
+          : null;
+
+        els.adCampaignCount.textContent = clickFormat.format(rows.length);
+        els.adCampaignCountDetail.textContent = rows.length ? `${notesCount} 个活动已有备注` : "还没有录入活动";
+        els.adOpenCount.textContent = clickFormat.format(openCount);
+        els.adOpenCountDetail.textContent = `${clickFormat.format(rows.length - openCount)} 个非投放中或未标状态`;
+        els.adTotalOrders.textContent = totalOrders === null ? "—" : `${clickFormat.format(totalOrders)} 单`;
+        els.adAdOrdersDetail.textContent = adOrders === null
+          ? "广告单与自然单待填"
+          : `广告 ${clickFormat.format(adOrders)} · 自然 ${naturalOrders === null ? "—" : clickFormat.format(naturalOrders)}`;
+        els.adOrderTarget.textContent = targets === null ? "—" : `${clickFormat.format(targets)} 单`;
+        if (totalOrders === null || targets === null || targets <= 0) {
+          els.adOrderProgressDetail.textContent = "填写目标后显示完成情况";
+        } else {
+          els.adOrderProgressDetail.textContent =
+            `已达成 ${percentFormat.format(totalOrders / targets * 100)}%`;
+        }
+        els.adNotesCount.textContent = clickFormat.format(notesCount);
+      }
+
+      function adInput(value, attributes, className = "ad-cell-field") {
+        return `<input class="${className}" type="text" value="${escapeHtml(value ?? "")}" ${attributes}>`;
+      }
+
+      function adNumberInput(value, attributes, className = "ad-cell-field ad-number-field") {
+        return `<input class="${className}" type="number" min="0" step="0.01" inputmode="decimal" value="${value === null ? "" : Number(value).toFixed(2)}" ${attributes}>`;
+      }
+
+      function adPremiumInput(value, placement, rowId) {
+        return `<input
+          class="ad-cell-field ad-premium-field"
+          data-ad-row="${escapeHtml(rowId)}"
+          data-ad-placement="${placement}"
+          type="number"
+          min="0"
+          step="0.1"
+          inputmode="decimal"
+          value="${value === null ? "" : Number(value).toFixed(1)}"
+          aria-label="位置加价百分比"
+        >`;
+      }
+
+      function adBidOutput(row, placement) {
+        const bid = adPlacementBid(row, placement);
+        return `<span class="ad-bid-output" data-ad-bid="${placement}">${bid === null ? "—" : moneyFormat.format(bid)}</span>`;
+      }
+
+      function adPositionCell(row, placement, label) {
+        return `
+          <td data-label="${label}">
+            <div class="ad-position-stack">
+              <label>
+                <span>加价 %</span>
+                ${adPremiumInput(row.premiums[placement], placement, row.id)}
+              </label>
+              <span>
+                <span>竞价 €</span>
+                ${adBidOutput(row, placement)}
+              </span>
+            </div>
+          </td>
+        `;
+      }
+
+      function adStatusSelect(row, field, values, className) {
+        const current = row[field] || "";
+        const options = values.includes(current) || !current
+          ? values
+          : [current, ...values];
+        return `<select class="${className}" data-ad-row="${escapeHtml(row.id)}" data-ad-field="${field}">` +
+          options.map((value) => `<option value="${escapeHtml(value)}"${value === current ? " selected" : ""}>${escapeHtml(value || "请选择")}</option>`).join("") +
+          "</select>";
+      }
+
+      function adRowMarkup(row, group, isFirstInGroup) {
+        const totalOrders = normalizeAdNumber(row.ordersTotal);
+        const adOrders = normalizeAdNumber(row.ordersAd);
+        const naturalOrders = totalOrders !== null && adOrders !== null
+          ? Math.max(0, totalOrders - adOrders)
+          : null;
+        const progress = adOrderProgress(row);
+        return `
+          <th class="ad-group-cell" scope="row" data-label="分组">
+            ${isFirstInGroup ? `<strong>${escapeHtml(group.name)} · ${group.count} 个</strong>` : ""}
+            <input class="ad-cell-field" list="adGroupOptions" data-ad-row="${escapeHtml(row.id)}" data-ad-field="group" value="${escapeHtml(row.group)}" aria-label="广告分组">
+            <button class="button-text" type="button" data-add-ad-group="${escapeHtml(group.name)}">+ 加一行</button>
+          </th>
+          <td class="ad-campaign-cell" data-label="广告活动">
+            ${adInput(row.campaign, `data-ad-row="${escapeHtml(row.id)}" data-ad-field="campaign" aria-label="广告活动名称"`, "ad-cell-field ad-campaign-field")}
+          </td>
+          <td data-label="状态">
+            ${adStatusSelect(row, "status", ["", "Open", "Off"], "ad-cell-field ad-status-select")}
+          </td>
+          <td data-label="店铺">
+            ${adInput(row.store, `data-ad-row="${escapeHtml(row.id)}" data-ad-field="store" aria-label="店铺"`, "ad-cell-field ad-store-field")}
+          </td>
+          <td class="ad-words-cell" data-label="投放词">
+            <textarea class="ad-cell-field ad-words-field" data-ad-row="${escapeHtml(row.id)}" data-ad-field="targetWords" aria-label="投放词">${escapeHtml(row.targetWords)}</textarea>
+          </td>
+          <td data-label="竞价策略">
+            ${adStatusSelect(row, "strategy", ["固定", "自动", "仅降低", "提高和降低"], "ad-cell-field ad-strategy-select")}
+          </td>
+          <td class="num" data-label="基础 CPC">
+            ${adNumberInput(row.baseCpc, `data-ad-row="${escapeHtml(row.id)}" data-ad-field="baseCpc" aria-label="基础 CPC"`)}
+          </td>
+          ${adPositionCell(row, "top", "首页顶部")}
+          ${adPositionCell(row, "rest", "其余搜索位")}
+          ${adPositionCell(row, "product", "商品页面")}
+          <td data-label="今日出单">
+            <div class="ad-order-stack">
+              <label>
+                <span>总单</span>
+                ${adNumberInput(row.ordersTotal, `data-ad-row="${escapeHtml(row.id)}" data-ad-field="ordersTotal" aria-label="今日累计总单"`, "ad-cell-field ad-number-field")}
+              </label>
+              <label>
+                <span>广告单</span>
+                ${adNumberInput(row.ordersAd, `data-ad-row="${escapeHtml(row.id)}" data-ad-field="ordersAd" aria-label="今日广告单"`, "ad-cell-field ad-number-field")}
+              </label>
+              <span class="ad-derived-label">自然单</span>
+              <span class="ad-derived-value" data-ad-natural>${naturalOrders === null ? "—" : clickFormat.format(naturalOrders)}</span>
+            </div>
+          </td>
+          <td class="num" data-label="单量目标">
+            ${adNumberInput(row.orderTarget, `data-ad-row="${escapeHtml(row.id)}" data-ad-field="orderTarget" aria-label="单量目标"`)}
+          </td>
+          <td data-label="完成情况">
+            <div class="ad-progress">
+              <strong data-ad-progress>${progress.text}</strong>
+              <span data-ad-progress-detail>${progress.detail}</span>
+            </div>
+          </td>
+          <td class="ad-notes-cell" data-label="备注">
+            <textarea class="ad-cell-field ad-notes-field" data-ad-row="${escapeHtml(row.id)}" data-ad-field="notes" aria-label="备注">${escapeHtml(row.notes)}</textarea>
+            <span class="ad-updated" data-ad-updated>${formatAdUpdatedAt(row.updatedAt)}</span>
+          </td>
+          <td class="ad-actions-cell" data-label="操作">
+            <div class="ad-row-actions">
+              <button class="button-text" type="button" data-duplicate-ad="${escapeHtml(row.id)}">复制</button>
+              <button class="button-text" type="button" data-delete-ad="${escapeHtml(row.id)}">删除</button>
+            </div>
+          </td>
+        `;
+      }
+
+      function formatAdUpdatedAt(value) {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "尚未修改";
+        return `更新 ${new Intl.DateTimeFormat("zh-CN", {
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23"
+        }).format(date)}`;
+      }
+
+      function renderAdFramework() {
+        const day = currentDay();
+        const product = PRODUCTS[activeProductKey];
+        const framework = getAdFramework(day, activeProductKey);
+        const rows = framework.rows;
+        const groups = [];
+        const seen = new Set();
+        for (const row of rows) {
+          const name = String(row.group || "自动组").trim() || "自动组";
+          if (!seen.has(name)) {
+            seen.add(name);
+            groups.push(name);
+          }
+        }
+        groups.sort((left, right) => {
+          const leftIndex = AD_GROUPS.indexOf(left);
+          const rightIndex = AD_GROUPS.indexOf(right);
+          if (leftIndex === -1 && rightIndex === -1) return left.localeCompare(right, "zh-CN");
+          if (leftIndex === -1) return 1;
+          if (rightIndex === -1) return -1;
+          return leftIndex - rightIndex;
+        });
+
+        const renderedRows = [];
+        for (const groupName of groups) {
+          const groupRows = rows.filter((row) => (String(row.group || "自动组").trim() || "自动组") === groupName);
+          groupRows.forEach((row, index) => {
+            const tr = document.createElement("tr");
+            tr.dataset.adRow = row.id;
+            if (index === 0) tr.classList.add("ad-group-start");
+            tr.innerHTML = adRowMarkup(
+              row,
+              { name: groupName, count: groupRows.length },
+              index === 0
+            );
+            renderedRows.push(tr);
+          });
+        }
+        els.adFrameworkBody.replaceChildren(...renderedRows);
+        els.adFrameworkEmpty.hidden = rows.length > 0;
+        els.adFrameworkProduct.textContent = product.label;
+        els.adFrameworkDescription.textContent =
+          `记录 ${product.label} 每个广告活动的竞价、位置加价、出单和备注；修改会实时保存在当前浏览器。`;
+        els.adFrameworkCaption.textContent =
+          `${product.label} 广告活动框架、位置加价、竞价、出单和备注`;
+        els.adFrameworkSourceNote.textContent =
+          `位置竞价 = 基础 CPC ×（1 + 位置加价%）；基础 CPC 和实际 CPC 是两件事，${product.label} 实际 CPC 只看今日盯盘累计花费 ÷ 累计点击。`;
+        renderAdFrameworkSummary(framework);
+      }
+
+      function updateAdFrameworkRowView(tr, row) {
+        for (const placement of AD_PLACEMENTS) {
+          const output = tr.querySelector(`[data-ad-bid="${placement}"]`);
+          const bid = adPlacementBid(row, placement);
+          if (output) output.textContent = bid === null ? "—" : moneyFormat.format(bid);
+        }
+        const totalOrders = normalizeAdNumber(row.ordersTotal);
+        const adOrders = normalizeAdNumber(row.ordersAd);
+        const naturalOrders = totalOrders !== null && adOrders !== null
+          ? Math.max(0, totalOrders - adOrders)
+          : null;
+        const natural = tr.querySelector("[data-ad-natural]");
+        if (natural) natural.textContent = naturalOrders === null ? "—" : clickFormat.format(naturalOrders);
+        const progress = adOrderProgress(row);
+        const progressOutput = tr.querySelector("[data-ad-progress]");
+        if (progressOutput) progressOutput.textContent = progress.text;
+        const detailOutput = tr.querySelector("[data-ad-progress-detail]");
+        if (detailOutput) detailOutput.textContent = progress.detail;
+        const updated = tr.querySelector("[data-ad-updated]");
+        if (updated) updated.textContent = formatAdUpdatedAt(row.updatedAt);
+      }
+
+      function addAdFrameworkRow(group = "自动组") {
+        const day = currentDay();
+        const framework = getAdFramework(day, activeProductKey);
+        const row = createAdFrameworkRow(group);
+        framework.rows.push(row);
+        renderAdFramework();
+        scheduleSave();
+        const input = els.adFrameworkBody.querySelector(`[data-ad-row="${CSS.escape(row.id)}"][data-ad-field="campaign"]`);
+        if (input) input.focus();
+      }
+
+      function handleAdFrameworkInput(event) {
+        const target = event.target.closest("[data-ad-row]");
+        if (!target) return;
+        const row = getAdFramework(currentDay(), activeProductKey).rows.find((item) => item.id === target.dataset.adRow);
+        if (!row) return;
+        const field = target.dataset.adField || "";
+        if (target.dataset.adPlacement) {
+          row.premiums[target.dataset.adPlacement] = normalizeAdNumber(target.value);
+        } else if (["baseCpc", "ordersTotal", "ordersAd", "orderTarget"].includes(field)) {
+          row[field] = normalizeAdNumber(target.value);
+        } else if (field) {
+          row[field] = target.value;
+        }
+        row.updatedAt = new Date().toISOString();
+        const tr = target.closest("tr");
+        if (tr) updateAdFrameworkRowView(tr, row);
+        renderAdFrameworkSummary(getAdFramework(currentDay(), activeProductKey));
+        scheduleSave();
+      }
+
+      function handleAdFrameworkAction(event) {
+        const addGroup = event.target.closest("[data-add-ad-group]");
+        if (addGroup) {
+          addAdFrameworkRow(addGroup.dataset.addAdGroup);
+          return;
+        }
+        const duplicate = event.target.closest("[data-duplicate-ad]");
+        if (duplicate) {
+          const framework = getAdFramework(currentDay(), activeProductKey);
+          const index = framework.rows.findIndex((row) => row.id === duplicate.dataset.duplicateAd);
+          if (index === -1) return;
+          const copy = clone(framework.rows[index]);
+          copy.id = createAdFrameworkRow(copy.group).id;
+          copy.campaign = copy.campaign ? `${copy.campaign}（副本）` : "";
+          copy.updatedAt = new Date().toISOString();
+          framework.rows.splice(index + 1, 0, copy);
+          renderAdFramework();
+          scheduleSave();
+          return;
+        }
+        const remove = event.target.closest("[data-delete-ad]");
+        if (remove) {
+          const framework = getAdFramework(currentDay(), activeProductKey);
+          const index = framework.rows.findIndex((row) => row.id === remove.dataset.deleteAd);
+          if (index === -1) return;
+          const campaign = framework.rows[index].campaign.trim() || "这一行";
+          if (!window.confirm(`删除“${campaign}”？删除后可在导入的备份里找回。`)) return;
+          framework.rows.splice(index, 1);
+          renderAdFramework();
+          scheduleSave();
+        }
+      }
+
+      function handleAdFrameworkChange(event) {
+        if (event.target.matches('[data-ad-field="group"]')) {
+          renderAdFramework();
+          scheduleSave();
+          return;
+        }
+        if (event.target.matches("[data-ad-field]")) {
+          handleAdFrameworkInput(event);
+        }
+      }
+
+      function csvCell(value) {
+        return `"${String(value ?? "").replaceAll('"', '""')}"`;
+      }
+
+      function exportAdFramework() {
+        const day = currentDay();
+        const product = PRODUCTS[activeProductKey];
+        const rows = getAdFramework(day, activeProductKey).rows;
+        const table = [
+          ["分组", "广告活动", "状态", "店铺", "投放词", "竞价策略", "基础CPC", "首页加价%", "首页竞价", "其余搜索加价%", "其余搜索竞价", "商品页加价%", "商品页竞价", "今日总单", "广告单", "自然单", "单量目标", "完成情况", "备注", "更新时间"]
+        ];
+        for (const row of rows) {
+          const totalOrders = normalizeAdNumber(row.ordersTotal);
+          const adOrders = normalizeAdNumber(row.ordersAd);
+          const progress = adOrderProgress(row);
+          table.push([
+            row.group,
+            row.campaign,
+            row.status,
+            row.store,
+            row.targetWords,
+            row.strategy,
+            row.baseCpc,
+            row.premiums.top,
+            adPlacementBid(row, "top"),
+            row.premiums.rest,
+            adPlacementBid(row, "rest"),
+            row.premiums.product,
+            adPlacementBid(row, "product"),
+            totalOrders,
+            adOrders,
+            totalOrders !== null && adOrders !== null ? Math.max(0, totalOrders - adOrders) : null,
+            row.orderTarget,
+            progress.text,
+            row.notes,
+            row.updatedAt
+          ]);
+        }
+        const csv = "\ufeff" + table.map((row) => row.map(csvCell).join(",")).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${product.label}_广告框架_${day.date}.csv`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function calculateSpendDecision(day, productKey = activeProductKey) {
+        const clickCheck = getClickCheck(day, productKey);
+        const latestOrders = latestRecorded(day, productKey, "totalOrders");
+        const latestClicks = latestRecorded(day, productKey, "clicks");
+        const latestSpend = latestRecorded(day, productKey, "spend");
         const latestJointMinutes = Math.max(
           latestClicks.hasValue ? latestClicks.minutes : -1,
           latestSpend.hasValue ? latestSpend.minutes : -1
@@ -4517,14 +5760,16 @@
           : latestSpend.hasValue
             ? "timeline"
             : "none";
-        const projection = summaryForProduct(day, "ono3p");
-        const pace = latestJointPace(day);
+        const projection = summaryForProduct(day, productKey);
+        const pace = latestJointPace(day, productKey);
         const projectedCpaAllowed = projection.projectedTotalOrders * cpa;
         const projectedAllowed = tierBudget === null
           ? projectedCpaAllowed
           : Math.min(projectedCpaAllowed, tierBudget);
         return {
           day,
+          productKey,
+          productLabel: PRODUCTS[productKey].label,
           clickCheck,
           latestOrders,
           latestClicks,
@@ -4550,6 +5795,7 @@
       function renderLivePaceCard(result = calculateSpendDecision(currentDay())) {
         const {
           day,
+          productLabel,
           clickCheck,
           latestClicks,
           finalAllowed,
@@ -4654,7 +5900,7 @@
             "is-neutral",
             "等待花费",
             actualClicks === null
-              ? "先录入 ONO3P 累计点击和花费，这里才会判断点击是否跟得上花费。"
+              ? `先录入 ${productLabel} 累计点击和花费，这里才会判断点击是否跟得上花费。`
               : `当前累计点击 ${clickFormat.format(actualClicks)} 次；补录实际花费后，才能判断 CPC 和点击速度。`
           );
           return;
@@ -4790,6 +6036,7 @@
       function renderClickPace(result) {
         const {
           day,
+          productLabel,
           clickCheck,
           latestOrders,
           latestClicks,
@@ -4851,7 +6098,7 @@
         if (orderCount === null) {
           els.paceDecision.className = "answer-value";
           els.paceDecision.textContent = "等待总单";
-          els.paceDecisionDetail.textContent = "先录入 ONO3P 累计总单，页面会用总单 × CPA 算出当前利润花费上限。";
+          els.paceDecisionDetail.textContent = `先录入 ${productLabel} 累计总单，页面会用总单 × CPA 算出当前利润花费上限。`;
           return;
         }
 
@@ -4909,6 +6156,7 @@
         const day = currentDay();
         const result = calculateSpendDecision(day);
         const {
+          productLabel,
           clickCheck,
           latestOrders,
           latestSpend,
@@ -4963,7 +6211,7 @@
         if (orderCount === null) {
           els.spendDecision.className = "answer-value";
           els.spendDecision.textContent = "等待总单";
-          els.spendDecisionDetail.textContent = "先在“今日盯盘”录入 ONO3P 累计总单；页面会自动用最新一次录入计算。";
+          els.spendDecisionDetail.textContent = `先在“今日盯盘”录入 ${productLabel} 累计总单；页面会自动用最新一次录入计算。`;
           return;
         }
         if (actualSpend === null) {
@@ -5000,8 +6248,32 @@
         }
       }
 
+      function applyProductFilter(persist = false) {
+        if (!PRODUCTS[activeProductKey]) activeProductKey = "ono3p";
+        document.body.dataset.modelFilter = activeProductKey;
+        store.activeProduct = activeProductKey;
+        for (const button of els.modelFilterButtons) {
+          button.setAttribute("aria-pressed", String(button.dataset.modelFilter === activeProductKey));
+        }
+        els.productSummaries.dataset.visibleCount = "1";
+        els.modelFilterNote.textContent =
+          `当前只看 ${PRODUCTS[activeProductKey].label}；两个型号的录入、目标和广告框架分别保存。`;
+        if (persist) saveStore(false);
+      }
+
+      function switchProduct(productKey) {
+        if (!PRODUCTS[productKey] || productKey === activeProductKey) return;
+        activeProductKey = productKey;
+        applyProductFilter(true);
+        renderTimeline();
+        renderClickCheck();
+        renderAdFramework();
+        updateSummary();
+      }
+
       function renderAll() {
         const day = currentDay();
+        applyProductFilter(false);
         els.businessDate.value = day.date;
         els.startTime.value = day.start;
         const windowHours = dayWindowHours(day);
@@ -5019,6 +6291,7 @@
         syncGoalInputs();
         renderTimeline();
         renderClickCheck();
+        renderAdFramework();
         renderHistory();
         renderVersions();
         updateSummary();
@@ -5096,7 +6369,8 @@
           start: day.start,
           goals: day.goals,
           budgets: day.budgets,
-          clickCheck: day.clickCheck,
+          clickChecks: day.clickChecks,
+          adFrameworks: day.adFrameworks,
           baselineSeeded: day.baselineSeeded,
           entries: day.entries
         });
@@ -5266,6 +6540,8 @@
         const day = currentDay();
         const slots = generatedSlots(day);
         const spendResult = calculateSpendDecision(day);
+        const product = PRODUCTS[activeProductKey];
+        const productLabel = product.label;
         const rows = [
           ["日期", day.date],
           ["开始盯盘（中国时间）", day.start],
@@ -5275,15 +6551,17 @@
           ["ONO3P额度实际花费(EUR)", latestRecorded(day, "ono3p", "spend").value.toFixed(2)],
           ["L61P每日广告额度(EUR)", Number(day.budgets.l61p).toFixed(2)],
           ["L61P额度实际花费(EUR)", latestRecorded(day, "l61p", "spend").value.toFixed(2)],
-          ["ONO3P当前累计总单", spendResult.orderCount === null ? "" : Number(spendResult.orderCount).toFixed(0)],
-          ["ONO3P单均CPA(EUR)", Number(spendResult.cpa).toFixed(2)],
-          ["ONO3P固定总单档位", spendResult.clickCheck.selectedOrderTier ?? ""],
-          ["ONO3P按单量允许花费(EUR)", spendResult.cpaAllowed === null ? "" : Number(spendResult.cpaAllowed).toFixed(2)],
-          ["ONO3P固定最高额度(EUR)", spendResult.tierBudget === null ? "" : Number(spendResult.tierBudget).toFixed(2)],
-          ["ONO3P最终允许花费(EUR)", spendResult.finalAllowed === null ? "" : Number(spendResult.finalAllowed).toFixed(2)],
-          ["ONO3P当前实际广告花费(EUR)", spendResult.actualSpend === null ? "" : Number(spendResult.actualSpend).toFixed(2)],
+          [`${productLabel}单量目标`, Number(day.goals[activeProductKey].ordersTarget || 0).toFixed(0)],
+          [`${productLabel}预估CPC(EUR)`, Number(spendResult.clickCheck.targetCpc).toFixed(2)],
+          [`${productLabel}当前累计总单`, spendResult.orderCount === null ? "" : Number(spendResult.orderCount).toFixed(0)],
+          [`${productLabel}单均CPA(EUR)`, Number(spendResult.cpa).toFixed(2)],
+          [`${productLabel}固定总单档位`, spendResult.clickCheck.selectedOrderTier ?? ""],
+          [`${productLabel}按单量允许花费(EUR)`, spendResult.cpaAllowed === null ? "" : Number(spendResult.cpaAllowed).toFixed(2)],
+          [`${productLabel}固定最高额度(EUR)`, spendResult.tierBudget === null ? "" : Number(spendResult.tierBudget).toFixed(2)],
+          [`${productLabel}最终允许花费(EUR)`, spendResult.finalAllowed === null ? "" : Number(spendResult.finalAllowed).toFixed(2)],
+          [`${productLabel}当前实际广告花费(EUR)`, spendResult.actualSpend === null ? "" : Number(spendResult.actualSpend).toFixed(2)],
           [
-            "ONO3P投放判断",
+            `${productLabel}投放判断`,
             spendResult.remaining === null
               ? "等待填写"
               : spendResult.remaining < -0.004
@@ -5359,21 +6637,21 @@
         }
         rows.push(
           [],
-          ["点击与花费节奏（累计录入自动计算新增）"],
+          [`${productLabel}点击与花费节奏（累计录入自动计算新增）`],
           ["中国时间", "DE时间", "累计总单", "累计点击", "累计花费", "本段新增点击", "本段新增花费", "本段新增单数", "实际CPC", "时段状态"]
         );
-        const { movements: jointMovements } = jointPaceMovements(day);
+        const { movements: jointMovements } = jointPaceMovements(day, activeProductKey);
         const movementByEnd = new Map(jointMovements.map((movement, index) => [
           movement.toMinutes,
           { movement, previousMovement: jointMovements[index - 1] || null }
         ]));
         for (const minutes of generatedSlots(day)) {
           const time = timeFromMinutes(minutes);
-          const clicks = entryValue(day, "ono3p", time, "clicks");
-          const spend = entryValue(day, "ono3p", time, "spend");
-          const orders = entryValue(day, "ono3p", time, "totalOrders");
+          const clicks = entryValue(day, activeProductKey, time, "clicks");
+          const spend = entryValue(day, activeProductKey, time, "spend");
+          const orders = entryValue(day, activeProductKey, time, "totalOrders");
           const pace = movementByEnd.get(minutes) || { movement: null, previousMovement: null };
-          const status = clickRowStatus(day, minutes, pace.movement, pace.previousMovement, spendResult);
+          const status = clickRowStatus(day, minutes, pace.movement, pace.previousMovement, spendResult, activeProductKey);
           const actualCpc = clicks !== null && spend !== null && clicks > 0 ? spend / clicks : null;
           rows.push([
             slotLabel(minutes),
@@ -5389,10 +6667,10 @@
           ]);
         }
 
-        const milestoneModel = clickMilestoneModel(day, spendResult);
+        const milestoneModel = clickMilestoneModel(day, activeProductKey, spendResult);
         rows.push(
           [],
-          ["各时点累计点击参考上限"],
+          [`${productLabel}各时点累计点击参考上限`],
           ["计算口径", `累计总单 × CPA ${milestoneModel.cpa.toFixed(2)} ÷ 目标 CPC ${milestoneModel.targetCpc.toFixed(2)}`],
           ["说明", "参考上限按目标 CPC 计算；低于或高于这个数都不单独判异常。实际 CPC 不超目标且花费不超单量帽时，更多单配更少点击是更好的转化。"],
           ["中国时间", "DE时间", "累计总单", "参考点击上限", "累计点击", "本段新增", "距参考上限", "状态", "数据口径"]
@@ -5443,6 +6721,7 @@
             imported.versions = [...store.versions, ...imported.versions];
             store = imported;
             activeDate = store.activeDate;
+            activeProductKey = PRODUCTS[store.activeProduct] ? store.activeProduct : "ono3p";
             saveStore(false);
             renderAll();
             setActiveTab(tabByPanel("panel-today"));
@@ -5470,6 +6749,7 @@
         return {
           schema: 1,
           activeDate: days[raw.activeDate] ? raw.activeDate : Object.keys(days)[0],
+          activeProduct: PRODUCTS[raw.activeProduct] ? raw.activeProduct : "ono3p",
           days,
           versions: Array.isArray(raw.versions)
             ? raw.versions.filter((version) => version && version.snapshot)
@@ -5543,6 +6823,47 @@
           if (input) displayNumber(input);
         });
 
+        els.modelFilterButtons.forEach((button) => {
+          button.addEventListener("click", () => switchProduct(button.dataset.modelFilter));
+        });
+
+        document.querySelectorAll("[data-order-target-product]").forEach((input) => {
+          input.addEventListener("input", () => {
+            const value = input.value === "" ? 0 : Number(input.value);
+            if (!Number.isFinite(value) || value < 0) return;
+            currentDay().goals[input.dataset.orderTargetProduct].ordersTarget = value;
+            updateSummary();
+            scheduleSave();
+          });
+          input.addEventListener("change", () => {
+            const value = Number(input.value);
+            if (Number.isFinite(value) && value >= 0) input.value = value.toFixed(0);
+          });
+        });
+
+        document.querySelectorAll("[data-estimated-cpc-product]").forEach((input) => {
+          input.addEventListener("input", () => {
+            const value = Number(input.value);
+            if (!Number.isFinite(value) || value <= 0) return;
+            const productKey = input.dataset.estimatedCpcProduct;
+            getClickCheck(currentDay(), productKey).targetCpc = value;
+            if (productKey === activeProductKey) {
+              els.targetCpcInput.value = input.value;
+              renderClickCheck(false);
+            }
+            scheduleSave();
+          });
+          input.addEventListener("change", () => {
+            const value = Number(input.value);
+            if (Number.isFinite(value) && value > 0) {
+              input.value = value.toFixed(2);
+              if (input.dataset.estimatedCpcProduct === activeProductKey) {
+                els.targetCpcInput.value = value.toFixed(2);
+              }
+            }
+          });
+        });
+
         document.querySelectorAll("[data-goal-product]").forEach((input) => {
           input.addEventListener("input", () => {
             const value = Number(input.value);
@@ -5574,8 +6895,8 @@
 
         els.orderTierSelect.addEventListener("change", () => {
           const value = els.orderTierSelect.value === "" ? null : Number(els.orderTierSelect.value);
-          const day = currentDay();
-          day.clickCheck.selectedOrderTier = ONO3P_BUDGET_TIERS.some((tier) => tier.orders === value)
+          const clickCheck = getClickCheck(currentDay(), activeProductKey);
+          clickCheck.selectedOrderTier = ONO3P_BUDGET_TIERS.some((tier) => tier.orders === value)
             ? value
             : null;
           renderBudgetTiers();
@@ -5584,10 +6905,10 @@
         });
 
         els.manualTierBudgetInput.addEventListener("input", () => {
-          const day = currentDay();
+          const clickCheck = getClickCheck(currentDay(), activeProductKey);
           const value = els.manualTierBudgetInput.value === "" ? null : Number(els.manualTierBudgetInput.value);
           if (value !== null && (!Number.isFinite(value) || value < 0)) return;
-          day.clickCheck.manualTierBudgetEur = value;
+          clickCheck.manualTierBudgetEur = value;
           renderSpendDecision();
           scheduleSave();
         });
@@ -5599,7 +6920,7 @@
         els.cpaInput.addEventListener("input", () => {
           const value = Number(els.cpaInput.value);
           if (!Number.isFinite(value) || value <= 0) return;
-          currentDay().clickCheck.cpa = value;
+          getClickCheck(currentDay(), activeProductKey).cpa = value;
           renderClickCheck(false);
           scheduleSave();
         });
@@ -5611,7 +6932,9 @@
         els.targetCpcInput.addEventListener("input", () => {
           const value = Number(els.targetCpcInput.value);
           if (!Number.isFinite(value) || value <= 0) return;
-          currentDay().clickCheck.targetCpc = value;
+          getClickCheck(currentDay(), activeProductKey).targetCpc = value;
+          const cardInput = metricElements[activeProductKey].estimatedCpc;
+          if (cardInput) cardInput.value = els.targetCpcInput.value;
           renderClickCheck(false);
           scheduleSave();
         });
@@ -5623,7 +6946,7 @@
         els.actualSpendEurInput.addEventListener("input", () => {
           const value = els.actualSpendEurInput.value === "" ? null : Number(els.actualSpendEurInput.value);
           if (value !== null && (!Number.isFinite(value) || value < 0)) return;
-          currentDay().clickCheck.actualSpendEur = value;
+          getClickCheck(currentDay(), activeProductKey).actualSpendEur = value;
           renderSpendDecision();
           scheduleSave();
         });
@@ -5641,6 +6964,11 @@
         document.getElementById("saveVersionButton").addEventListener("click", openSaveDialog);
         document.getElementById("saveVersionInline").addEventListener("click", openSaveDialog);
         document.getElementById("exportButton").addEventListener("click", exportDayCsv);
+        document.getElementById("addAdCampaignButton").addEventListener("click", () => addAdFrameworkRow());
+        document.getElementById("exportAdFrameworkButton").addEventListener("click", exportAdFramework);
+        els.adFrameworkBody.addEventListener("input", handleAdFrameworkInput);
+        els.adFrameworkBody.addEventListener("change", handleAdFrameworkChange);
+        els.adFrameworkBody.addEventListener("click", handleAdFrameworkAction);
         document.getElementById("backupButton").addEventListener("click", exportBackup);
         document.getElementById("importButton").addEventListener("click", () => els.importFile.click());
         els.importFile.addEventListener("change", () => {
