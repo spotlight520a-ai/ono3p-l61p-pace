@@ -1389,7 +1389,7 @@
     }
 
     .ad-framework-table {
-      min-width: 1620px;
+      min-width: 1760px;
       font-size: 12px;
     }
 
@@ -1478,7 +1478,22 @@
       min-width: 190px;
       min-height: 56px;
       padding: 6px;
+      border-color: var(--control);
+      background: #ffffff;
       resize: vertical;
+    }
+
+    .ad-notes-field::placeholder {
+      color: var(--ink-3);
+      opacity: 1;
+    }
+
+    .ad-notes-cell {
+      min-width: 240px;
+    }
+
+    .ad-actions-cell {
+      min-width: 96px;
     }
 
     .ad-status-select,
@@ -2493,6 +2508,11 @@
       .ad-framework-table .ad-strategy-select,
       .ad-framework-table .ad-store-field {
         width: 100%;
+        min-width: 0;
+      }
+
+      .ad-framework-table .ad-notes-cell,
+      .ad-framework-table .ad-actions-cell {
         min-width: 0;
       }
 
@@ -5509,7 +5529,7 @@
             </div>
           </td>
           <td class="ad-notes-cell" data-label="备注">
-            <textarea class="ad-cell-field ad-notes-field" data-ad-row="${escapeHtml(row.id)}" data-ad-field="notes" aria-label="备注">${escapeHtml(row.notes)}</textarea>
+            <textarea class="ad-cell-field ad-notes-field" data-ad-row="${escapeHtml(row.id)}" data-ad-field="notes" aria-label="备注" placeholder="输入广告调整、问题和下一步">${escapeHtml(row.notes)}</textarea>
             <span class="ad-updated" data-ad-updated>${formatAdUpdatedAt(row.updatedAt)}</span>
           </td>
           <td class="ad-actions-cell" data-label="操作">
